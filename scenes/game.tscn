@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://dsfwstns2s34h" path="res://scenes/coin.tscn" id="5_gee14"]
 [ext_resource type="PackedScene" uid="uid://4hkbxkhumtix" path="res://scenes/green_slime.tscn" id="5_iywne"]
 [ext_resource type="FontFile" uid="uid://bdv3tsxrreppa" path="res://assets/fonts/PixelOperator8.ttf" id="6_p57ef"]
+[ext_resource type="PackedScene" uid="uid://00oq14d8mrc0" path="res://scenes/flying_green_slime.tscn" id="9_vtaks"]
+[ext_resource type="Script" uid="uid://cks6xhylwx1r3" path="res://scripts/flying_green_slime.gd" id="10_kvpfn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lbhrr"]
 texture = ExtResource("2_yqjtg")
@@ -387,7 +389,7 @@ horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="Player" parent="." unique_id=1235819460 instance=ExtResource("1_uwrxv")]
-position = Vector2(30, 48)
+position = Vector2(283, 96)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=208533603]
 position = Vector2(0, -7)
@@ -424,6 +426,10 @@ autoplay = &"move"
 
 [node name="GreenSlime" parent="Enemies" unique_id=1024996399 instance=ExtResource("5_iywne")]
 position = Vector2(100, 16)
+
+[node name="FlyingGreenSlime" parent="Enemies" unique_id=530844039 instance=ExtResource("9_vtaks")]
+position = Vector2(439, 23)
+script = ExtResource("10_kvpfn")
 
 [node name="Labels" type="Node" parent="." unique_id=71235303]
 

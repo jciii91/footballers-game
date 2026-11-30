@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://00oq14d8mrc0"]
+
+[ext_resource type="Script" uid="uid://cxht5mft2ivev" path="res://scripts/green_slime.gd" id="1_6f0dj"]
+[ext_resource type="Texture2D" uid="uid://b3k054rrjcuv5" path="res://assets/sprites/slime_green.png" id="2_6sw2x"]
+[ext_resource type="PackedScene" uid="uid://dpo0axjrwt7p8" path="res://scenes/killzone.tscn" id="3_d5x57"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4q1e0"]
+atlas = ExtResource("2_6sw2x")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_boo2g"]
+atlas = ExtResource("2_6sw2x")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kq38r"]
+atlas = ExtResource("2_6sw2x")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_io87k"]
+atlas = ExtResource("2_6sw2x")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4gaj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4q1e0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_boo2g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kq38r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_io87k")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ra2i3"]
+size = Vector2(8, 12)
+
+[node name="GreenSlime" type="Node2D" unique_id=1024996399]
+script = ExtResource("1_6f0dj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=153509078]
+position = Vector2(0, -12)
+sprite_frames = SubResource("SpriteFrames_g4gaj")
+autoplay = "default"
+
+[node name="Killzone" parent="." unique_id=1674231555 instance=ExtResource("3_d5x57")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=1146344477]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_ra2i3")
+
+[node name="RayCastDown" type="RayCast2D" parent="." unique_id=254903538]
+position = Vector2(0, -6)
+rotation = 4.712389
+target_position = Vector2(-7, 0)
