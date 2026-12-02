@@ -43,7 +43,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ra2i3"]
 size = Vector2(8, 12)
 
-[node name="GreenSlime" type="Node2D" unique_id=1024996399]
+[node name="FlyingGreenSlime" type="Node2D" unique_id=1024996399]
 script = ExtResource("1_6f0dj")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=153509078]
